@@ -13,6 +13,11 @@
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
 
+    <!-- Six Labors community license (assembly-scoped to BlazorFace), committed at the repo root.
+         ImageSharp's own lookup only searches below each project directory, so point it here.
+         A SixLaborsLicenseKey property or environment variable still takes precedence. -->
+    <SixLaborsLicenseFile Condition=" '$(SixLaborsLicenseFile)' == '' and Exists('$(MSBuildThisFileDirectory)sixlabors.lic') ">$(MSBuildThisFileDirectory)sixlabors.lic</SixLaborsLicenseFile>
+
     <!-- This entire repo has just one version.json file, so compute the version once and share with all projects in a large build. -->
     <GitVersionBaseDirectory>$(MSBuildThisFileDirectory)</GitVersionBaseDirectory>
 
