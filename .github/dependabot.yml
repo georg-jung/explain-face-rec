@@ -4,6 +4,16 @@ updates:
   directory: "/"
   schedule:
     interval: daily
+  ignore:
+  # Pinned to the compiler of the oldest SDK global.json allows; see Directory.Packages.props.
+  - dependency-name: "Microsoft.CodeAnalysis.CSharp"
+  # Stay on .NET 10 (LTS) until a deliberate .NET 11 migration.
+  - dependency-name: "Microsoft.Extensions.*"
+    update-types: ["version-update:semver-major"]
+  - dependency-name: "Microsoft.AspNetCore.*"
+    update-types: ["version-update:semver-major"]
+  - dependency-name: "Microsoft.Maui.*"
+    update-types: ["version-update:semver-major"]
   groups:
     nuget-minor-and-patch:
       patterns:
@@ -37,6 +47,10 @@ updates:
   directory: "/src/BlazorFace.Web"
   schedule:
     interval: "daily"
+  ignore:
+  # Stay on .NET 10 (LTS) until a deliberate .NET 11 migration.
+  - dependency-name: "dotnet/*"
+    update-types: ["version-update:semver-major"]
   groups:
     docker:
       patterns:
